@@ -1,0 +1,57 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    init: true
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: docker
+      FRONTEND_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      MAX_CLIP_DURATION_SECONDS: "600"
+      EXTRACTION_TIMEOUT_SECONDS: "180"
+      FFMPEG_TIMEOUT_SECONDS: "60"
+      WHISPER_MODEL: small
+      WHISPER_DEVICE: cpu
+      WHISPER_COMPUTE_TYPE: int8
+      WHISPER_MODEL_DOWNLOAD_ROOT: /var/cache/youtube-clip-transcriber/models
+      TEMPORARY_PROCESSING_ROOT: /tmp/youtube-clip-transcriber
+      MIN_TEMPORARY_FREE_BYTES: "104857600"
+    volumes:
+      - whisper-model-cache:/var/cache/youtube-clip-transcriber/models
+    tmpfs:
+      - /tmp/youtube-clip-transcriber:size=1g,mode=1777
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=5).read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+        NEXT_PUBLIC_MAX_CLIP_DURATION_SECONDS: "600"
+        NEXT_PUBLIC_TRANSCRIPTION_TIMEOUT_SECONDS: "900"
+    init: true
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  whisper-model-cache:

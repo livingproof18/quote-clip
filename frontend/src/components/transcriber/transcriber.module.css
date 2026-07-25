@@ -1,0 +1,247 @@
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.workspace > :last-child {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
+  padding: 28px;
+}
+
+.panelHeader {
+  margin-bottom: 20px;
+}
+
+.kicker {
+  margin-bottom: 6px;
+  color: #4f46e5;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.panel h2 {
+  color: #111827;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.fieldGroup {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.fieldGroup label {
+  color: #1f2937;
+  font-size: 0.94rem;
+  font-weight: 750;
+}
+
+.fieldGroup input,
+.transcriptArea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #111827;
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease;
+}
+
+.fieldGroup input {
+  min-height: 48px;
+  padding: 0 15px;
+}
+
+.transcriptArea {
+  min-height: 220px;
+  padding: 15px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.fieldGroup input:focus-visible,
+.transcriptArea:focus-visible,
+.panel button:focus-visible {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18);
+}
+
+.fieldGroup input:disabled,
+.transcriptArea:disabled {
+  cursor: not-allowed;
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.urlControls,
+.inlineControls,
+.actionRow {
+  display: flex;
+  gap: 10px;
+}
+
+.urlControls input,
+.inlineControls input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.panel button {
+  min-height: 46px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+  padding: 0 18px;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+  white-space: nowrap;
+}
+
+.panel button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #4f46e5;
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.12);
+}
+
+.panel button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.primaryButton {
+  width: 100%;
+  background: #312e81 !important;
+  color: #ffffff !important;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: #4338ca !important;
+}
+
+.secondaryButton {
+  background: #f8fafc !important;
+}
+
+.helpText,
+.statusText,
+.duration,
+.metadata,
+.transcriptMeta {
+  color: #475569;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.duration {
+  border-radius: 16px;
+  background: #eef2ff;
+  color: #312e81;
+  font-weight: 750;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+}
+
+.metadata {
+  border-radius: 16px;
+  background: #f8fafc;
+  color: #334155;
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+}
+
+.errorText {
+  border-left: 3px solid #b42318;
+  color: #8a1f14;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  padding-left: 10px;
+}
+
+.playerFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.18), transparent 28%),
+    #111827;
+}
+
+.playerMount,
+.playerMount iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.playerOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #e5e7eb;
+  font-weight: 750;
+  text-align: center;
+}
+
+.transcriptMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: -6px 0 18px;
+}
+
+@media (max-width: 940px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .workspace {
+    gap: 18px;
+  }
+
+  .panel {
+    border-radius: 22px;
+    padding: 20px;
+  }
+
+  .urlControls,
+  .inlineControls,
+  .actionRow {
+    flex-direction: column;
+  }
+
+  .panel button {
+    width: 100%;
+    white-space: normal;
+  }
+}
